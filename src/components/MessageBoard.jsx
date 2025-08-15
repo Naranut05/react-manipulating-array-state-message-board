@@ -1,4 +1,21 @@
+import { useState } from "react";
+
 function MessageBoard() {
+  const [message, setMessage] = useState([]);
+  const [newMessage, setnewMessage] = useState("");
+
+  const addMessage = () => {
+    setMessage([...message, newMessage]);
+  };
+
+  const delete_item = (index_item) => {
+    const filter_NewData = message.filter(
+      (item, index) => index !== index_item
+    );
+
+    setMessage(filter_NewData);
+  };
+
   return (
     <div className="app-wrapper">
       <h1 class="app-title">Message board</h1>
@@ -9,16 +26,31 @@ function MessageBoard() {
             name="message-text"
             type="text"
             placeholder="Enter message here"
+            value={newMessage}
+            onChange={(e) => setnewMessage(e.target.value)}
           />
         </label>
-        <button className="submit-message-button">Submit</button>
+        <button className="submit-message-button" onClick={addMessage}>
+          Submit
+        </button>
       </div>
-      <div class="board">
-        <div className="message">
-          <h1>Hello all ! This is first message.</h1>
-          <button className="delete-button">x</button>
-        </div>
-      </div>
+      {message.map((item, index) => {
+        return (
+          <div class="board" key={index}>
+            <div className="message">
+              <h1>{item}</h1>
+              <button
+                className="delete-button"
+                onClick={() => {
+                  delete_item(index);
+                }}
+              >
+                x
+              </button>
+            </div>
+          </div>
+        );
+      })}
     </div>
   );
 }
